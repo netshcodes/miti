@@ -23,7 +23,7 @@
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
-  "types": "./dist/ixndex.d.mts",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
       "import": {
