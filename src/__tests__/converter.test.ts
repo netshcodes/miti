@@ -38,6 +38,7 @@ describe("@netsh/miti converter", () => {
     }
 
     expect(totalDays).toBeGreaterThanOrEqual(365);
+    expect(SUPPORTED_BS_RANGE).toEqual({ minYear: 1975, maxYear: 2090 });
   });
 
   it("matches verified 2083 BS dates", () => {
