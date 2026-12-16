@@ -1,0 +1,65 @@
+{
+  "name": "@netsh/miti",
+  "version": "0.1.0",
+  "description": "Zero-dependency, timezone-safe Bikram Sambat (BS) and Gregorian (AD) date converter for TypeScript.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/netshcodes/miti.git"
+  },
+  "homepage": "https://github.com/netshcodes/miti#readme",
+  "bugs": {
+    "url": "https://github.com/netshcodes/miti/issues"
+  },
+  "keywords": [
+    "bikram-sambat",
+    "nepali-calendar",
+    "nepali-date",
+    "miti",
+    "bs-to-ad",
+    "ad-to-bs",
+    "typescript"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/ixndex.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm,cjs --dts --clean --fixed-extension",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint:pkg": "publint",
+    "verify": "pnpm typecheck && pnpm test && pnpm build && pnpm lint:pkg"
+  },
+  "devDependencies": {
+    "publint": "0.3.25",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

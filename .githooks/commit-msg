@@ -1,0 +1,15 @@
+#!/bin/sh
+MSG_FILE="$1"
+HEADER="$(head -n 1 "$MSG_FILE")"
+
+case "$HEADER" in
+	Merge\ *|Revert\ *) exit 0 ;;
+esac
+
+PATTERN='^(feat|fix|docs|refactor|test|ci|chore|perf|build)(\([a-z0-9-]+\))?!?: .{1,72}$'
+
+if ! printf '%s\n' "$HEADER" | grep -Eq "$PATTERN"; then
+	echo "Invalid commit message: $HEADER"
+	echo "Expected format: type(scope): summary (example: feat(converter): add bsToAd)"
+	exit 1
+fi
