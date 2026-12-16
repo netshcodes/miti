@@ -1,6 +1,6 @@
 {
   "name": "@netsh/miti",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency, timezone-safe Bikram Sambat (BS) and Gregorian (AD) date converter for TypeScript.",
   "license": "MIT",
   "type": "module",
